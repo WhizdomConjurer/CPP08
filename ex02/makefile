@@ -6,17 +6,17 @@
 #    By: reriebsc <reriebsc@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/06/13 16:56:30 by puzzlesanal       #+#    #+#              #
-#    Updated: 2026/06/19 20:10:18 by reriebsc         ###   ########.fr        #
+#    Updated: 2026/06/21 16:09:59 by reriebsc         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME     := whatever
+NAME     := mutantstack
 CXX      := c++
 # Du kannst hier auf c++17 umschalten:  make STD=c++17
 STD      ?= c++98
 CXXFLAGS := -Wall -Wextra -Werror -std=$(STD)
 
-SRC := main.cpp 
+SRC := main.cpp
 			
 OBJ := $(SRC:.cpp=.o)
 
@@ -34,7 +34,7 @@ $(NAME): $(OBJ)
 	@$(CXX) $(CXXFLAGS) -o $@ $^
 	@echo "$(GRN)[OK]$(RST) Build complete → ./$(NAME)"
 
-%.o: %.cpp whatever.hpp
+%.o: %.cpp mutantstack.hpp
 	@echo "$(YEL)[Compile]$(RST) $<"
 	@$(CXX) $(CXXFLAGS) -c $< -o $@
 
